@@ -1,6 +1,6 @@
-# SheConnect — Women & Girls Guided Support Platform (`Sunrise` UI)
+# Sahaya — Women & Girls Guided Support Platform (`Sunrise` UI)
 
-SheConnect is a privacy-first guided support and verified directory web application for women and girls across India, localized in **English (`en`)**, **हिन्दी (`hi`)**, and **ಕನ್ನಡ (`kn`)**.
+Sahaya is a privacy-first guided support and verified directory web application for women and girls across India, localized in **English (`en`)**, **हिन्दी (`hi`)**, and **ಕನ್ನಡ (`kn`)**.
 
 ## Project Structure
 
@@ -20,7 +20,7 @@ $env:GEMINI_API_KEY = "your-google-ai-studio-api-key"
 $env:GEMINI_MODEL = "gemini-3.5-flash-lite"
 ```
 
-The key stays on the backend and must not be added to frontend settings or committed to source control. The chat requires a verified SheConnect account; messages are sent to Google Gemini for replies and are not saved by SheConnect.
+The key stays on the backend and must not be added to frontend settings or committed to source control. The chat requires a verified Sahaya account; messages are sent to Google Gemini for replies and are not saved by SheConnect.
 
 ```bash
 cd backend
