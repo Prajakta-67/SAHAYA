@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from sqlalchemy import func, text
+from app import config
 from app.database import get_db
 from app.models import GuidanceAuditLog, SupportOrganisation, User
 from app.security import require_admin
@@ -12,7 +13,11 @@ router = APIRouter(prefix="/api/admin", tags=["Admin"])
 v1_router = APIRouter(prefix="/api/v1/admin", tags=["Admin"])
 
 ORGANIZATION_NAME = "SheConnect Women Safety & Wellbeing Network (India)"
-TRUSTED_ADMIN_EMAILS = {"admin@sheconnect.org", "director@sheconnect.org"}
+TRUSTED_ADMIN_EMAILS = (
+    {config.INITIAL_ADMIN_EMAIL}
+    if config.APP_ENV == "production"
+    else {"admin@sheconnect.org", "director@sheconnect.org"}
+)
 
 
 class AdminOrganisationInput(BaseModel):

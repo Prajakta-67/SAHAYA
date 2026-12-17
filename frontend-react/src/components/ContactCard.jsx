@@ -12,10 +12,25 @@ const SERVICE_TYPE_LABELS = {
   medical_hospital: 'Medical aid',
 };
 
+function getOfficialWebsiteUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    console.error('Ignoring support-service website URL with an unsupported protocol.');
+  } catch (error) {
+    console.error('Ignoring invalid support-service website URL.', error);
+  }
+
+  return null;
+}
+
 export function ContactCard({ org }) {
   const { t } = useApp();
   const [expanded, setExpanded] = useState(false);
 
+  const officialWebsiteUrl = getOfficialWebsiteUrl(org.official_url);
   const primaryNumber = org.helpline_number || org.phone_number || org.contact_number || '112';
   const telHref = `tel:${String(primaryNumber).replace(/[^0-9+]/g, '')}`;
   const locationText = org.is_national
@@ -51,6 +66,17 @@ export function ContactCard({ org }) {
 
         {org.address && (
           <p style={{ fontSize: 15, color: 'var(--ink)' }}>{org.address}</p>
+        )}
+
+        {officialWebsiteUrl && (
+          <a
+            className="contact-website"
+            href={officialWebsiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.visitOfficialWebsite}
+          </a>
         )}
 
         {(org.how_to_approach || org.approach_steps || org.description) && (

@@ -839,6 +839,17 @@ button, input, select, textarea {
   font-weight: 700;
 }
 
+.contact-website {
+  width: fit-content;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-website:hover {
+  color: var(--maroon);
+}
+
 .reach-toggle {
   background: transparent;
   border: none;

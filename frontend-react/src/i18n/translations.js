@@ -93,8 +93,8 @@ export const TRANSLATIONS = {
 
     stateLabel: 'State',
     districtLabel: 'City or district',
-    selectStatePlaceholder: 'Choose a state (optional)',
-    selectDistrictPlaceholder: 'Choose or type city / district (optional)',
+    selectStatePlaceholder: 'Choose a state ',
+    selectDistrictPlaceholder: 'Choose or type city / district ',
     ephemeralNoteLabel: 'Anything else to keep in mind (optional)',
     ephemeralNoteHelper: 'Processed only in memory for this session and never saved.',
 
@@ -107,6 +107,7 @@ export const TRANSLATIONS = {
     howToReachIt: 'How to reach it',
     allIndia: 'All India',
     callLabel: 'Call {number}',
+    visitOfficialWebsite: 'Visit official website',
 
     directoryTitle: 'Verified support directory',
     directorySubtitle: 'Admin-verified helplines, One Stop Centres, police units, and free legal aid across India.',
@@ -264,6 +265,7 @@ export const TRANSLATIONS = {
     howToReachIt: 'वहाँ कैसे पहुँचें',
     allIndia: 'संपूर्ण भारत',
     callLabel: '{number} पर कॉल करें',
+    visitOfficialWebsite: 'आधिकारिक वेबसाइट देखें',
 
     directoryTitle: 'सत्यापित सहायता निर्देशिका',
     directorySubtitle: 'पूरे भारत में सत्यापित हेल्पलाइन, सखी वन स्टॉप सेंटर, पुलिस और निःशुल्क कानूनी सहायता।',
@@ -421,6 +423,7 @@ export const TRANSLATIONS = {
     howToReachIt: 'ತಲುಪುವುದು ಹೇಗೆ',
     allIndia: 'ಅಖಿಲ ಭಾರತ',
     callLabel: '{number} ಗೆ ಕರೆ ಮಾಡಿ',
+    visitOfficialWebsite: 'ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ',
 
     directoryTitle: 'ಪರಿಶೀಲಿಸಿದ ಸಹಾಯ ಸಂಪರ್ಕ ಪಟ್ಟಿ',
     directorySubtitle: 'ಭಾರತದಾದ್ಯಂತ ಪರಿಶೀಲಿಸಿದ ಸಹಾಯವಾಣಿಗಳು, ಸಖಿ ಒನ್ ಸ್ಟಾಪ್ ಕೇಂದ್ರಗಳು, ಪೊಲೀಸ್ ಮತ್ತು ಉಚಿತ ಕಾನೂನು ನೆರವು.',

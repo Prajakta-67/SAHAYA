@@ -2,6 +2,7 @@ import os
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from app import config
 
 def send_verification_email(recipient_email: str, full_name: str, otp_code: str) -> bool:
     """
@@ -28,7 +29,10 @@ def send_verification_email(recipient_email: str, full_name: str, otp_code: str)
     """
 
     if not smtp_user or not smtp_pass:
-        print(f"\n[SheConnect Email Dev Mode] Verification OTP for {recipient_email}: {otp_code}\n")
+        if config.APP_ENV == "production":
+            print("[SheConnect SMTP Error] SMTP credentials are not configured.")
+        else:
+            print(f"\n[SheConnect Email Dev Mode] Verification OTP for {recipient_email}: {otp_code}\n")
         return False
 
     try:
@@ -45,5 +49,8 @@ def send_verification_email(recipient_email: str, full_name: str, otp_code: str)
             server.sendmail(sender_email, recipient_email, msg.as_string())
         return True
     except Exception as exc:
-        print(f"[SheConnect SMTP Warning] Could not send email ({exc}). Dev OTP for {recipient_email}: {otp_code}")
+        if config.APP_ENV == "production":
+            print(f"[SheConnect SMTP Error] Could not send verification email ({exc}).")
+        else:
+            print(f"[SheConnect SMTP Warning] Could not send email ({exc}). Dev OTP for {recipient_email}: {otp_code}")
         return False

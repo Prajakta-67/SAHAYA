@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,6 +8,15 @@ from app.database import engine, Base, SessionLocal
 from app import config
 from app.seed import seed_initial_data
 from app.routers import auth, support, admin, chat
+
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -31,7 +41,7 @@ app.add_middleware(GZipMiddleware, minimum_size=500)
 # Security: CORS configuration for frontend integration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Restrict to specific frontend origin in production
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],

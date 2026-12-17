@@ -30,7 +30,7 @@ function buildHeaders(isJson = true) {
   const session = getStoredSession();
   if (session?.token) {
     headers['Authorization'] = `Bearer ${session.token}`;
-  }
+}
   return headers;
 }
 

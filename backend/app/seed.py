@@ -1,52 +1,72 @@
 import json
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+from app import config
 from app.models import User, ProblemCategory, SupportOrganisation, MatchingRule, rule_organisation_map
 from app.security import hash_password
 
 def seed_initial_data(db: Session) -> None:
-    trusted_admin = db.query(User).filter(User.email == "admin@sheconnect.org").first()
-    if trusted_admin:
-        trusted_admin.role = "admin"
-        trusted_admin.is_verified = True
-        trusted_admin.hashed_password = hash_password("Admin@SheConnect2026")
+    if config.APP_ENV == "production":
+        if not config.INITIAL_ADMIN_EMAIL or not config.INITIAL_ADMIN_PASSWORD:
+            raise RuntimeError(
+                "INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD must be configured in production."
+            )
+        trusted_admin = db.query(User).filter(User.email == config.INITIAL_ADMIN_EMAIL).first()
+        if trusted_admin:
+            trusted_admin.role = "admin"
+            trusted_admin.is_verified = True
+        else:
+            db.add(User(
+                full_name="SheConnect Admin",
+                email=config.INITIAL_ADMIN_EMAIL,
+                hashed_password=hash_password(config.INITIAL_ADMIN_PASSWORD),
+                role="admin",
+                is_verified=True,
+                age_group="adult_26_60",
+            ))
     else:
-        db.add(User(
-            full_name="Organization Admin",
-            email="admin@sheconnect.org",
-            hashed_password=hash_password("Admin@SheConnect2026"),
-            role="admin",
-            is_verified=True,
-            age_group="adult_26_60",
-            city_district="Hubballi",
-            state="Karnataka",
-        ))
+        trusted_admin = db.query(User).filter(User.email == "admin@sheconnect.org").first()
+        if trusted_admin:
+            trusted_admin.role = "admin"
+            trusted_admin.is_verified = True
+            trusted_admin.hashed_password = hash_password("Admin@SheConnect2026")
+        else:
+            db.add(User(
+                full_name="Organization Admin",
+                email="admin@sheconnect.org",
+                hashed_password=hash_password("Admin@SheConnect2026"),
+                role="admin",
+                is_verified=True,
+                age_group="adult_26_60",
+                city_district="Hubballi",
+                state="Karnataka",
+            ))
     db.commit()
 
     if db.query(ProblemCategory).count() > 0:
         return
 
-    # 1. Seed Default Admin & Demo User
-    admin = User(
-        full_name="Sahaya System Admin",
-        email="admin@sahaya.org",
-        hashed_password=hash_password("Admin@Sahaya2026"),
-        role="admin",
-        age_group="adult_26_60",
-        city_district="Hubballi",
-        state="Karnataka",
-    )
-    demo_user = User(
-        full_name="Ananya Rao",
-        email="user@sahaya.org",
-        hashed_password=hash_password("User@Sahaya2026"),
-        role="user",
-        age_group="young_adult_18_25",
-        city_district="Hubballi",
-        state="Karnataka",
-    )
-    db.add_all([admin, demo_user])
-    db.flush()
+    if config.APP_ENV != "production":
+        admin = User(
+            full_name="Sahaya System Admin",
+            email="admin@sahaya.org",
+            hashed_password=hash_password("Admin@Sahaya2026"),
+            role="admin",
+            age_group="adult_26_60",
+            city_district="Hubballi",
+            state="Karnataka",
+        )
+        demo_user = User(
+            full_name="Ananya Rao",
+            email="user@sahaya.org",
+            hashed_password=hash_password("User@Sahaya2026"),
+            role="user",
+            age_group="young_adult_18_25",
+            city_district="Hubballi",
+            state="Karnataka",
+        )
+        db.add_all([admin, demo_user])
+        db.flush()
 
     # 2. Seed Problem Categories (Aligned with Sahaya Spec & SAHAYA Demo)
     categories_data = [

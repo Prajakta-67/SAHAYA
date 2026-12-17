@@ -48,3 +48,16 @@ cd C:\Projects\SheConnect\backend
 ```
 
 The Selenium suite starts the backend and Vite frontend if they are not already running. It covers registration and OTP, sign-in and access control, support matching and results, directory search and filters, chat UI, localization, responsive layout, and admin organisation management. The live Gemini reply test is skipped when `GEMINI_API_KEY` is not configured.
+
+## Deploying
+
+The React frontend is configured for Netlify in the repository-root `netlify.toml`. Connect the repository to Netlify and set the build environment variable `VITE_API_BASE_URL` to the deployed API URL ending in `/api/v1`.
+
+The FastAPI backend and PostgreSQL database are described by the repository-root `render.yaml`. After deploying the Render Blueprint:
+
+1. Set `GEMINI_API_KEY`, `SMTP_USER`, and `SMTP_PASS` as private Render environment variables. Do not commit these values or send them in chat.
+2. Deploy the Netlify site and copy its site origin (for example, `https://your-site.netlify.app`).
+3. Update Render's `CORS_ORIGINS` to that exact origin, then redeploy the API.
+4. Set Netlify's `VITE_API_BASE_URL` to the Render API origin followed by `/api/v1`, then trigger a new Netlify deploy.
+
+The Render configuration uses small paid compute plans for the API and PostgreSQL. It creates a fresh production database and seeds the service directory; local SQLite user accounts are not migrated.

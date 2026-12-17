@@ -2,6 +2,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from app import config
 from app.database import get_db
 from app.models import User
 from app.schemas import (
@@ -20,6 +21,16 @@ router = APIRouter(prefix="/api/v1/auth", tags=["Authentication & Access Control
 
 def _generate_otp() -> str:
     return f"{secrets.randbelow(900000) + 100000}"
+
+def _development_otp(sent: bool, otp: str) -> str | None:
+    if sent:
+        return None
+    if config.APP_ENV == "production":
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Email verification is temporarily unavailable. Please try again later.",
+        )
+    return otp
 
 @router.post("/register", response_model=RegisterPendingResponse, status_code=status.HTTP_201_CREATED)
 def register_user(payload: UserRegister, db: Session = Depends(get_db)):
@@ -47,7 +58,7 @@ def register_user(payload: UserRegister, db: Session = Depends(get_db)):
         return RegisterPendingResponse(
             message="Verification code sent to your email. Enter the 6-digit code to activate your account.",
             email=email_clean,
-            dev_otp=None if sent else otp,
+            dev_otp=_development_otp(sent, otp),
         )
 
     user = User(
@@ -70,7 +81,7 @@ def register_user(payload: UserRegister, db: Session = Depends(get_db)):
     return RegisterPendingResponse(
         message="Account created. Please verify your email using the 6-digit code sent to your inbox.",
         email=email_clean,
-        dev_otp=None if sent else otp,
+        dev_otp=_development_otp(sent, otp),
     )
 
 @router.post("/verify-email", response_model=TokenResponse)
@@ -124,7 +135,7 @@ def resend_verification_otp(payload: ResendOtpRequest, db: Session = Depends(get
     return RegisterPendingResponse(
         message="A new 6-digit verification code has been sent to your email.",
         email=email_clean,
-        dev_otp=None if sent else otp,
+        dev_otp=_development_otp(sent, otp),
     )
 
 @router.post("/login", response_model=TokenResponse)
