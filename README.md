@@ -13,14 +13,14 @@ Sahaya is a privacy-first guided support and verified directory web application 
 
 ### 1. Configure Gemini and start the FastAPI backend
 
-To enable the AI chat, set a Gemini API key in the backend process environment:
+To enable AI chat locally, copy the example environment file and add your Gemini API key:
 
 ```powershell
-$env:GEMINI_API_KEY = "your-google-ai-studio-api-key"
-$env:GEMINI_MODEL = "gemini-3.5-flash-lite"
+Copy-Item backend\.env.example backend\.env
+notepad backend\.env
 ```
 
-The key stays on the backend and must not be added to frontend settings or committed to source control. The chat requires a verified Sahaya account; messages are sent to Google Gemini for replies and are not saved by SheConnect.
+Set `GEMINI_API_KEY` in `backend\.env`. The backend loads this file at startup; it is git-ignored. Keep the key on the backend and never add it to frontend settings, commit it, or send it in chat. The chat requires a verified Sahaya account; messages are sent to Google Gemini for replies and are not saved by SheConnect.
 
 ```bash
 cd backend
